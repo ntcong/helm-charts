@@ -1,0 +1,85 @@
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 3000
+persistence:
+  data:
+    enabled: true
+    storageClass: longhorn
+    accessMode: ReadWriteOnce
+    size: 5Gi
+    retain: true
+    advancedMounts:
+      main:
+        main:
+          - path: /data
+  books:
+    enabled: false
+    # type: nfs
+    # server: 192.168.1.2
+    # path: /volume1/books
+    # advancedMounts:
+    #   main:
+    #     main:
+    #       - path: /books
+    #         # BookOrbit recommends read-only NFS/SMB libraries (enable "Read-only library" in the UI)
+    #         readOnly: true
+  # Folder holding app.db/metadata.db snapshots for the Calibre-Web Automated migration.
+  # Requires MIGRATION_IMPORT_ROOT=/imports below.
+  imports:
+    enabled: false
+    # type: nfs
+    # server: 192.168.1.2
+    # path: /volume1/bookorbit-imports
+    # advancedMounts:
+    #   main:
+    #     main:
+    #       - path: /imports
+    #         readOnly: true
+ingress:
+  main:
+    enabled: false
+# Override every value before deploying.
+secrets:
+  main:
+    enabled: true
+    stringData:
+      JWT_SECRET: change-me  # openssl rand -hex 32
+      SETUP_BOOTSTRAP_TOKEN: change-me  # openssl rand -hex 16, used once in the setup wizard
+      # MIGRATION_ENCRYPTION_KEY: ""  # openssl rand -hex 32
+      # EMAIL_ENCRYPTION_KEY: ""  # openssl rand -hex 32
+      # BOOK_REQUEST_ENCRYPTION_KEY: ""  # openssl rand -hex 32
+      # AI_ENCRYPTION_KEY: ""  # openssl rand -hex 32
+controllers:
+  main:
+    containers:
+      main:
+        image:
+          repository: ghcr.io/bookorbit/bookorbit
+          tag: 3.12.0
+          pullPolicy: IfNotPresent
+        envFrom:
+          - secretRef:
+              identifier: main
+        env:
+          TZ: UTC
+          PUID: 1000
+          PGID: 1000
+          # External PostgreSQL (e.g. CNPG Cluster `bookorbit-db` -> secret `bookorbit-db-app`).
+          # Needs extensions uuid-ossp, pg_trgm, unaccent, vector.
+          DATABASE_URL:
+            valueFrom:
+              secretKeyRef:
+                name: bookorbit-db-app
+                key: uri
+          # External URL used in emails and Kobo endpoints
+          APP_URL: https://bookorbit.example.com
+          # CLIENT_URL: https://bookorbit.example.com
+          # NODE_MAX_OLD_SPACE_SIZE: 2048
+          # LIBRARY_BROWSE_ROOT: /books
+          # MIGRATION_IMPORT_ROOT: /imports
+          # BOOK_DOCK_PATH: /books/dock
+          # DISABLE_LOCAL_AUTH: false
+          # LOG_LEVEL: info

@@ -1,0 +1,16 @@
+apiVersion: v2
+name: bookorbit
+description: BookOrbit is a self-hosted library and reading platform for ebooks, PDFs, audiobooks, and comics.
+type: application
+version: 1.0.0
+keywords:
+  - bookorbit
+sources:
+  - https://github.com/bookorbit/bookorbit
+maintainers:
+  - name: ntcong
+    email: ntcong.it@gmail.com
+dependencies:
+  - name: common
+    repository: https://bjw-s-labs.github.io/helm-charts/
+    version: 3.7.3
