@@ -325,6 +325,28 @@ entries:
     urls:
     - https://github.com/ntcong/auto-deploy-app/releases/download/auto-deploy-app-2.40.0/auto-deploy-app-2.40.0.tgz
     version: 2.40.0
+  bookorbit:
+  - apiVersion: v2
+    created: "2026-12-09T17:34:25.92468213Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 3.7.3
+    description: BookOrbit is a self-hosted library and reading platform for ebooks,
+      PDFs, audiobooks, and comics.
+    digest: e8f90b4dbd1a37c948f816a0f0155258828c21125314082ea1a446a5c8bcdfb7
+    keywords:
+    - bookorbit
+    maintainers:
+    - email: ntcong.it@gmail.com
+      name: ntcong
+    name: bookorbit
+    sources:
+    - https://github.com/bookorbit/bookorbit
+    type: application
+    urls:
+    - https://github.com/ntcong/helm-charts/releases/download/bookorbit-1.0.0/bookorbit-1.0.0.tgz
+    version: 1.0.0
   calibre-automated:
   - apiVersion: v2
     created: "2026-11-17T06:33:06.207235253Z"
@@ -1535,4 +1557,4 @@ entries:
     urls:
     - https://github.com/ntcong/helm-charts/releases/download/spoolman-1.0.0/spoolman-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-17T06:33:07.313394415Z"
+generated: "2026-12-09T17:34:25.924809582Z"
